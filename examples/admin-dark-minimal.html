@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗黑极简风管理后台 - 代码管理</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #FFFFFF;
+      --bg-page: #000000;
+      --bg-card: #0A0A0A;
+      --bg-elevated: #141414;
+      --border: #1A1A1A;
+      --text-primary: #FFFFFF;
+      --text-secondary: #888888;
+      --success: #00FF00;
+      --error: #FF0000;
+      --warning: #FFFF00;
+    }
+    body {
+      font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 13px;
+    }
+    /* Header */
+    .header {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .header-link:hover { color: var(--text-primary); }
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 48px);
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 64px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-icon:hover, .nav-icon.active {
+      color: var(--text-primary);
+    }
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 0;
+    }
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .breadcrumb span { color: var(--text-primary); }
+    /* File Header */
+    .file-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .file-name {
+      font-size: 16px;
+    }
+    .file-meta {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .file-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .btn:hover { border-color: var(--text-primary); }
+    /* Code */
+    .code-container {
+      padding: 24px;
+      line-height: 1.8;
+    }
+    .line-number {
+      color: var(--text-secondary);
+      user-select: none;
+      text-align: right;
+      padding-right: 24px;
+      min-width: 40px;
+      display: inline-block;
+    }
+    .code-line {
+      display: flex;
+    }
+    .code-content {
+      flex: 1;
+    }
+    .keyword { color: #FF79C6; }
+    .string { color: #F1FA8C; }
+    .function { color: #50FA7B; }
+    .comment { color: var(--text-secondary); }
+    .variable { color: #8BE9FD; }
+    /* Status Bar */
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      gap: 24px;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">CODE//</div>
+    <div class="header-right">
+      <a href="#" class="header-link">commits</a>
+      <a href="#" class="header-link">branches</a>
+      <a href="#" class="header-link">pulls</a>
+      <a href="#" class="header-link">settings</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-icon active">📁</div>
+      <div class="nav-icon">🔍</div>
+      <div class="nav-icon">🔀</div>
+      <div class="nav-icon">⚠️</div>
+      <div class="nav-icon">⚙️</div>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">
+        src / components / <span>Button.tsx</span>
+      </div>
+
+      <div class="file-header">
+        <div class="file-name">Button.tsx</div>
+        <div class="file-meta">42 lines · 1.2 KB · Last edit 2h ago</div>
+        <div class="file-actions">
+          <button class="btn">Edit</button>
+          <button class="btn">History</button>
+          <button class="btn">Raw</button>
+        </div>
+      </div>
+
+      <div class="code-container">
+        <div class="code-line">
+          <span class="line-number">1</span>
+          <span class="code-content"><span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">'react'</span>;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">2</span>
+          <span class="code-content"><span class="keyword">import</span> { <span class="variable">classNames</span> } <span class="keyword">from</span> <span class="string">'@/utils'</span>;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">3</span>
+          <span class="code-content"></span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">4</span>
+          <span class="code-content"><span class="keyword">interface</span> <span class="function">ButtonProps</span> {</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">5</span>
+          <span class="code-content">  <span class="variable">variant</span>?: <span class="string">'primary'</span> | <span class="string">'secondary'</span> | <span class="string">'danger'</span>;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">6</span>
+          <span class="code-content">  <span class="variable">size</span>?: <span class="string">'sm'</span> | <span class="string">'md'</span> | <span class="string">'lg'</span>;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">7</span>
+          <span class="code-content">  <span class="variable">children</span>: React.ReactNode;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">8</span>
+          <span class="code-content">  <span class="variable">onClick</span>?: () => <span class="keyword">void</span>;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">9</span>
+          <span class="code-content">}</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">10</span>
+          <span class="code-content"></span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">11</span>
+          <span class="code-content"><span class="keyword">export const</span> <span class="function">Button</span>: React.FC&lt;<span class="function">ButtonProps</span>&gt; = ({</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">12</span>
+          <span class="code-content">  <span class="variable">variant</span> = <span class="string">'primary'</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">13</span>
+          <span class="code-content">  <span class="variable">size</span> = <span class="string">'md'</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">14</span>
+          <span class="code-content">  <span class="variable">children</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">15</span>
+          <span class="code-content">  <span class="variable">onClick</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">16</span>
+          <span class="code-content">}) => {</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">17</span>
+          <span class="code-content">  <span class="keyword">return</span> (</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">18</span>
+          <span class="code-content">    &lt;<span class="function">button</span></span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">19</span>
+          <span class="code-content">      <span class="variable">className</span>={<span class="function">classNames</span>(</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">20</span>
+          <span class="code-content">        <span class="string">'btn'</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">21</span>
+          <span class="code-content">        <span class="string">`btn--${variant}`</span>,</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">22</span>
+          <span class="code-content">        <span class="string">`btn--${size}`</span></span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">23</span>
+          <span class="code-content">      )}</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">24</span>
+          <span class="code-content">      <span class="variable">onClick</span>={<span class="variable">onClick</span>}</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">25</span>
+          <span class="code-content">    &gt;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">26</span>
+          <span class="code-content">      {<span class="variable">children</span>}</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">27</span>
+          <span class="code-content">    &lt;/<span class="function">button</span>&gt;</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">28</span>
+          <span class="code-content">  );</span>
+        </div>
+        <div class="code-line">
+          <span class="line-number">29</span>
+          <span class="code-content">};</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-item"><span class="status-dot"></span> main</div>
+    <div class="status-item">UTF-8</div>
+    <div class="status-item">TypeScript</div>
+    <div class="status-item">Ln 1, Col 1</div>
+  </div>
+</body>
+</html>

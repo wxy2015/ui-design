@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>玻璃拟态风管理后台 - 设计工具</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #667EEA;
+      --primary-end: #764BA2;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-primary: #2D3748;
+      --text-secondary: #718096;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #F093FB 100%);
+      color: var(--text-primary);
+    }
+    /* Header */
+    .header {
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glass-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #E0E7FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: white; }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 50%;
+    }
+    /* Content */
+    .content {
+      padding: 24px 32px;
+    }
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar-section {
+      padding: 20px;
+    }
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: rgba(255,255,255,0.8);
+    }
+    .sidebar-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .sidebar-item.active {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    .project-thumbnail {
+      height: 140px;
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .project-info {
+      padding: 16px;
+    }
+    .project-name {
+      font-weight: 600;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .project-meta {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    /* Button */
+    .btn {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    /* Search */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 14px;
+      flex: 1;
+    }
+    .search-input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="glass-header" style="flex: 1; max-width: 800px;">
+      <div class="logo">✨ DesignStudio</div>
+      <nav style="display: flex; gap: 24px;">
+        <a href="#" class="nav-link">项目</a>
+        <a href="#" class="nav-link">模板</a>
+        <a href="#" class="nav-link">团队</a>
+        <a href="#" class="nav-link">资源</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+        <button class="btn">+ 新建项目</button>
+        <div class="user-avatar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="glass-card stats-row">
+      <div class="stat-card">
+        <div class="stat-value">24</div>
+        <div class="stat-label">项目总数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">156</div>
+        <div class="stat-label">设计稿</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">8</div>
+        <div class="stat-label">团队成员</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">99%</div>
+        <div class="stat-label">满意度</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="glass-card sidebar-section">
+          <div class="sidebar-title">筛选</div>
+          <div class="sidebar-item active">📁 所有项目</div>
+          <div class="sidebar-item">⭐ 收藏的项目</div>
+          <div class="sidebar-item">🕐 最近编辑</div>
+          <div class="sidebar-item">🗑️ 回收站</div>
+        </div>
+        <div class="glass-card sidebar-section">
+          <div class="sidebar-title">标签</div>
+          <div class="sidebar-item">🎨 UI设计</div>
+          <div class="sidebar-item">📱 移动端</div>
+          <div class="sidebar-item">🌐 网页</div>
+        </div>
+      </aside>
+
+      <div class="glass-card">
+        <div class="search-box" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <span>🔍</span>
+          <input type="text" class="search-input" placeholder="搜索项目...">
+        </div>
+
+        <div class="projects-grid" style="padding: 20px;">
+          <div class="project-card">
+            <div class="project-thumbnail" style="background: linear-gradient(135deg, #667EEA, #764BA2);">🎨</div>
+            <div class="project-info">
+              <div class="project-name">品牌官网重设计</div>
+              <div class="project-meta">12个设计稿 · 3人协作</div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumbnail" style="background: linear-gradient(135deg, #F093FB, #F5576C);">📱</div>
+            <div class="project-info">
+              <div class="project-name">APP界面设计</div>
+              <div class="project-meta">28个设计稿 · 2人协作</div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumbnail" style="background: linear-gradient(135deg, #4FACFE, #00F2FE);">🖥️</div>
+            <div class="project-info">
+              <div class="project-name">后台管理系统</div>
+              <div class="project-meta">45个设计稿 · 4人协作</div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumbnail" style="background: linear-gradient(135deg, #FA709A, #FEE140);">🎯</div>
+            <div class="project-info">
+              <div class="project-name">营销活动页</div>
+              <div class="project-meta">8个设计稿 · 1人协作</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复古怀旧风 - 二手交易平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #8B4513;
+      --accent: #D2691E;
+      --bg: #FDF5E6;
+      --bg-card: #FFFAF0;
+      --text: #3E2723;
+      --text-secondary: #795548;
+      --border: #D7CCC8;
+    }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header */
+    .header {
+      background: var(--bg-card);
+      padding: 16px 20px;
+      border-bottom: 3px double var(--primary);
+      text-align: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: Georgia, serif;
+      letter-spacing: 2px;
+    }
+    .tagline {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-top: 4px;
+    }
+    .header-nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      border-bottom-color: var(--accent);
+    }
+    /* Search */
+    .search-bar {
+      padding: 16px 20px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .search-input::placeholder {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 12px;
+      padding: 0 20px;
+      overflow-x: auto;
+    }
+    .category-tag {
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .category-tag.active {
+      background: var(--primary);
+      color: var(--bg-card);
+      border-color: var(--primary);
+    }
+    /* Items */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 20px;
+    }
+    .item-card {
+      background: var(--bg-card);
+      border: 3px double var(--border);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .item-card:hover { transform: scale(1.02); }
+    .item-image {
+      height: 160px;
+      background: #EFEBE9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-info {
+      padding: 12px;
+    }
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .item-price {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .item-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 20px;
+      border-top: 3px double var(--primary);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 22px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">📮 旧时光</div>
+    <div class="tagline">"每一件老物件，都藏着一段故事"</div>
+    <nav class="header-nav">
+      <a href="#" class="nav-link active">首页</a>
+      <a href="#" class="nav-link">分类</a>
+      <a href="#" class="nav-link">发布</a>
+      <a href="#" class="nav-link">我的</a>
+    </nav>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" class="search-input" placeholder="🔍 搜寻你想要的宝贝...">
+  </div>
+
+  <div class="categories">
+    <span class="category-tag active">全部</span>
+    <span class="category-tag">📚 旧书</span>
+    <span class="category-tag">📻 老物件</span>
+    <span class="category-tag">👗 复古服饰</span>
+    <span class="category-tag">🖼️ 画报</span>
+    <span class="category-tag">💿 唱片</span>
+  </div>
+
+  <div class="items-grid">
+    <div class="item-card">
+      <div class="item-image">📻</div>
+      <div class="item-info">
+        <div class="item-name">复古收音机 70年代</div>
+        <div class="item-price">¥ 280</div>
+        <div class="item-meta">北京 · 3人想要</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-image">📷</div>
+      <div class="item-info">
+        <div class="item-name">老式胶片相机</div>
+        <div class="item-price">¥ 450</div>
+        <div class="item-meta">上海 · 12人想要</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-image">📺</div>
+      <div class="item-info">
+        <div class="item-name">黑白电视机 古董</div>
+        <div class="item-price">¥ 680</div>
+        <div class="item-meta">广州 · 5人想要</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-image">🕰️</div>
+      <div class="item-info">
+        <div class="item-name">老式挂钟 机械</div>
+        <div class="item-price">¥ 320</div>
+        <div class="item-meta">成都 · 8人想要</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-image">📚</div>
+      <div class="item-info">
+        <div class="item-name">80年代连环画套装</div>
+        <div class="item-price">¥ 150</div>
+        <div class="item-meta">杭州 · 20人想要</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-image">🎸</div>
+      <div class="item-info">
+        <div class="item-name">木吉他 老牌子</div>
+        <div class="item-price">¥ 580</div>
+        <div class="item-meta">深圳 · 6人想要</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      首页
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📂</span>
+      分类
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">➕</span>
+      发布
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">💬</span>
+      消息
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">👤</span>
+      我的
+    </a>
+  </nav>
+</body>
+</html>

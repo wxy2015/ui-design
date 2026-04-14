@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可爱卡通风 - 儿童APP</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #FF6B6B;
+      --accent1: #4ECDC4;
+      --accent2: #FFE66D;
+      --accent3: #95E1D3;
+      --accent4: #DDA0DD;
+      --bg: #FFF9F0;
+      --text: #2D3436;
+      --text-secondary: #636E72;
+    }
+    body {
+      font-family: 'Nunito', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 30px 30px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    /* User Card */
+    .user-card {
+      margin: 20px;
+      padding: 24px;
+      background: linear-gradient(135deg, #FFE66D, #FF6B6B);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
+    }
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .user-info h2 {
+      font-size: 20px;
+      color: white;
+    }
+    .user-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: white;
+      margin-top: 4px;
+    }
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 12px;
+      padding: 0 20px;
+      overflow-x: auto;
+    }
+    .category-card {
+      min-width: 80px;
+      text-align: center;
+      padding: 16px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .category-card:hover { transform: scale(1.05); }
+    .category-card:nth-child(1) { background: linear-gradient(135deg, #FFE66D, #FF9F43); }
+    .category-card:nth-child(2) { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+    .category-card:nth-child(3) { background: linear-gradient(135deg, #DDA0DD, #C77DFF); }
+    .category-card:nth-child(4) { background: linear-gradient(135deg, #74B9FF, #0984E3); }
+    .category-card:nth-child(5) { background: linear-gradient(135deg, #FF6B6B, #EE5A5A); }
+    .category-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .category-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+    }
+    /* Activities */
+    .section {
+      padding: 24px 20px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .activity-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .activity-card:hover { transform: translateY(-4px); }
+    .activity-image {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .activity-card:nth-child(1) .activity-image { background: linear-gradient(135deg, #FFE66D, #FF9F43); }
+    .activity-card:nth-child(2) .activity-image { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+    .activity-card:nth-child(3) .activity-image { background: linear-gradient(135deg, #DDA0DD, #C77DFF); }
+    .activity-card:nth-child(4) .activity-image { background: linear-gradient(135deg, #74B9FF, #0984E3); }
+    .activity-info {
+      padding: 12px;
+    }
+    .activity-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .activity-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 20px;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .nav-item.active .nav-icon {
+      background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🌟 快乐星球</div>
+    <div class="avatar">🦁</div>
+  </header>
+
+  <div class="user-card">
+    <div class="user-avatar">🐰</div>
+    <div class="user-info">
+      <h2>你好，小兔子！</h2>
+      <div class="user-level">⭐ Lv.12 小小探险家</div>
+    </div>
+  </div>
+
+  <div class="categories">
+    <div class="category-card">
+      <div class="category-icon">📚</div>
+      <div class="category-name">故事</div>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🎮</div>
+      <div class="category-name">游戏</div>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🎨</div>
+      <div class="category-name">画画</div>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🎵</div>
+      <div class="category-name">音乐</div>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🔬</div>
+      <div class="category-name">探索</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">🌈 今日推荐</h2>
+    <div class="activities-grid">
+      <div class="activity-card">
+        <div class="activity-image">📖</div>
+        <div class="activity-info">
+          <div class="activity-name">睡前故事</div>
+          <div class="activity-meta">🦁 5个新故事</div>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-image">🧩</div>
+        <div class="activity-info">
+          <div class="activity-name">拼图游戏</div>
+          <div class="activity-meta">🎯 12个关卡</div>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-image">🖌️</div>
+        <div class="activity-info">
+          <div class="activity-name">涂色本</div>
+          <div class="activity-meta">🎨 8幅画</div>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-image">🧮</div>
+        <div class="activity-info">
+          <div class="activity-name">数学冒险</div>
+          <div class="activity-meta">🔢 趣味学习</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <div class="nav-icon">🏠</div>
+      首页
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon">🎮</div>
+      游戏
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon">🏆</div>
+      成就
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon">👤</div>
+      我的
+    </a>
+  </nav>
+</body>
+</html>

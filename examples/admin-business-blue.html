@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商务蓝风管理后台 - 财务系统</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1E3A5F;
+      --primary-light: #2B6CB0;
+      --accent: #D69E2E;
+      --bg-page: #EDF2F7;
+      --bg-card: #FFFFFF;
+      --text-primary: #1A202C;
+      --text-secondary: #718096;
+      --success: #38A169;
+      --error: #E53E3E;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+    /* Header */
+    .header {
+      background: var(--primary);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: white;
+      border-color: var(--accent);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    /* Content */
+    .content {
+      padding: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    /* Page Title */
+    .page-title-bar {
+      background: var(--primary);
+      padding: 24px 32px;
+      margin: -32px -32px 32px -32px;
+    }
+    .page-title {
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .page-subtitle {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 24px;
+      border-left: 4px solid var(--primary-light);
+    }
+    .stat-card.highlight {
+      border-left-color: var(--accent);
+    }
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 8px;
+    }
+    .stat-change {
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .stat-change.positive { color: var(--success); }
+    .stat-change.negative { color: var(--error); }
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+    }
+    .card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card-body {
+      padding: 24px;
+    }
+    /* Button */
+    .btn {
+      background: var(--primary-light);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-light);
+      border: 1px solid var(--primary-light);
+    }
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+    }
+    th {
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    td {
+      border-bottom: 1px solid #E2E8F0;
+    }
+    tr:nth-child(even) td {
+      background: #F7FAFC;
+    }
+    /* Amount */
+    .amount {
+      font-weight: 600;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    .amount.positive { color: var(--success); }
+    .amount.negative { color: var(--error); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">💰</div>
+      FinanceHub
+    </div>
+    <nav class="nav-menu">
+      <a href="#" class="nav-link active">仪表盘</a>
+      <a href="#" class="nav-link">交易记录</a>
+      <a href="#" class="nav-link">报表分析</a>
+      <a href="#" class="nav-link">预算管理</a>
+      <a href="#" class="nav-link">账户设置</a>
+    </nav>
+    <div class="header-right">
+      <div class="user-avatar">李</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-title-bar">
+      <h1 class="page-title">财务概览</h1>
+      <p class="page-subtitle">2024年4月财务状况一览</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card highlight">
+        <div class="stat-label">总收入</div>
+        <div class="stat-value">¥1,284,500</div>
+        <div class="stat-change positive">↑ 18.5% 较上月</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">总支出</div>
+        <div class="stat-value">¥856,200</div>
+        <div class="stat-change negative">↑ 5.2% 较上月</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">净利润</div>
+        <div class="stat-value">¥428,300</div>
+        <div class="stat-change positive">↑ 32.1% 较上月</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待审批</div>
+        <div class="stat-value">12</div>
+        <div class="stat-change">笔报销申请</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">近期交易</h2>
+        <div>
+          <button class="btn btn-outline" style="margin-right: 8px;">导出报表</button>
+          <button class="btn">+ 新建记录</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>描述</th>
+            <th>类别</th>
+            <th>账户</th>
+            <th>金额</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024-04-14</td>
+            <td>客户项目款 - A公司</td>
+            <td>收入</td>
+            <td>对公账户</td>
+            <td class="amount positive">+¥128,000</td>
+            <td>已到账</td>
+          </tr>
+          <tr>
+            <td>2024-04-13</td>
+            <td>办公室租金 - 4月</td>
+            <td>支出</td>
+            <td>对公账户</td>
+            <td class="amount negative">-¥35,000</td>
+            <td>已支付</td>
+          </tr>
+          <tr>
+            <td>2024-04-12</td>
+            <td>软件服务费</td>
+            <td>支出</td>
+            <td>信用卡</td>
+            <td class="amount negative">-¥2,400</td>
+            <td>已支付</td>
+          </tr>
+          <tr>
+            <td>2024-04-11</td>
+            <td>咨询服务收入</td>
+            <td>收入</td>
+            <td>对公账户</td>
+            <td class="amount positive">+¥56,000</td>
+            <td>已到账</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

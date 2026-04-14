@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>现代时尚风 - 电商首页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1A1A1A;
+      --accent: #E8553E;
+      --bg: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --text: #1A1A1A;
+      --text-secondary: #666666;
+    }
+    body {
+      font-family: 'Playfair Display', Georgia, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 1px solid #eee;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .header-icons {
+      display: flex;
+      gap: 24px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Hero */
+    .hero {
+      height: 70vh;
+      background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content h1 {
+      font-size: 64px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .hero-content p {
+      font-size: 18px;
+      opacity: 0.8;
+      margin-bottom: 32px;
+    }
+    .btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 16px 48px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
+    /* Products */
+    .products-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+    .section-title {
+      font-size: 32px;
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .product-card {
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-image {
+      height: 320px;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+    .product-info {
+      padding: 20px 0;
+    }
+    .product-name {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 60px 48px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 28px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 24px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .footer-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .footer-copy {
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">LUXE</div>
+    <nav class="nav-links">
+      <a href="#" class="nav-link">新品</a>
+      <a href="#" class="nav-link">女装</a>
+      <a href="#" class="nav-link">男装</a>
+      <a href="#" class="nav-link">配饰</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn">🔍</button>
+      <button class="icon-btn">👤</button>
+      <button class="icon-btn">
+        🛒
+        <span class="cart-badge">3</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Spring Collection</h1>
+      <p>探索2024春夏新品系列</p>
+      <button class="btn">立即选购</button>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <h2 class="section-title">精选单品</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">👔</div>
+        <div class="product-info">
+          <div class="product-name">经典剪裁西装外套</div>
+          <div class="product-price">¥ 2,980</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">👗</div>
+        <div class="product-info">
+          <div class="product-name">丝质连衣裙</div>
+          <div class="product-price">¥ 1,680</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">👜</div>
+        <div class="product-info">
+          <div class="product-name">小羊皮手提包</div>
+          <div class="product-price">¥ 4,280</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">👟</div>
+        <div class="product-info">
+          <div class="product-name">皮革运动鞋</div>
+          <div class="product-price">¥ 1,280</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">LUXE</div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">关于我们</a>
+      <a href="#" class="footer-link">门店查询</a>
+      <a href="#" class="footer-link">客户服务</a>
+      <a href="#" class="footer-link">隐私政策</a>
+    </div>
+    <div class="footer-copy">© 2024 LUXE. All rights reserved.</div>
+  </footer>
+</body>
+</html>

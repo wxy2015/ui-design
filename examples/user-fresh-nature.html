@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清新自然风 - 健康APP</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4CAF50;
+      --primary-light: #81C784;
+      --accent: #FFB74D;
+      --bg: #F5F9F5;
+      --bg-card: #FFFFFF;
+      --text: #2E3A2E;
+      --text-secondary: #5D6B5D;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header */
+    .header {
+      background: var(--bg-card);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .logo-icon { font-size: 28px; }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: #E8F5E9; }
+    /* Hero Card */
+    .hero-card {
+      margin: 20px;
+      padding: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 24px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-text h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-text p {
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+    .btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-illustration {
+      font-size: 80px;
+    }
+    /* Categories */
+    .section {
+      padding: 24px 20px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .see-all {
+      color: var(--primary);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .categories-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .category-card {
+      min-width: 100px;
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(76, 175, 80, 0.15);
+    }
+    .category-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+    .category-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    /* Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .tip-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .tip-card:hover { transform: scale(1.02); }
+    .tip-image {
+      height: 120px;
+      background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .tip-content {
+      padding: 16px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tip-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 24px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🌿</span>
+      健康生活
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn">🔔</button>
+      <button class="icon-btn">👤</button>
+    </div>
+  </header>
+
+  <div class="hero-card">
+    <div class="hero-text">
+      <h1>早上好，小明！</h1>
+      <p>今天也要保持健康的好习惯哦</p>
+      <button class="btn">开始今日计划</button>
+    </div>
+    <div class="hero-illustration">🧘</div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">健康分类</h2>
+      <a href="#" class="see-all">查看全部</a>
+    </div>
+    <div class="categories-scroll">
+      <div class="category-card">
+        <div class="category-icon">🥗</div>
+        <div class="category-name">健康饮食</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🏃</div>
+        <div class="category-name">运动健身</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">😴</div>
+        <div class="category-name">睡眠改善</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🧘</div>
+        <div class="category-name">心理调节</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💧</div>
+        <div class="category-name">喝水提醒</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">今日推荐</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-image">🍵</div>
+        <div class="tip-content">
+          <div class="tip-title">绿茶的健康益处</div>
+          <div class="tip-desc">每天一杯绿茶的好处</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-image">🚶</div>
+        <div class="tip-content">
+          <div class="tip-title">每日步行指南</div>
+          <div class="tip-desc">如何达到10000步</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-image">🌙</div>
+        <div class="tip-content">
+          <div class="tip-title">改善睡眠质量</div>
+          <div class="tip-desc">睡前的好习惯</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-image">🥑</div>
+        <div class="tip-content">
+          <div class="tip-title">超级食物推荐</div>
+          <div class="tip-desc">营养丰富的食物</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      首页
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🔍</span>
+      发现
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📝</span>
+      记录
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">👤</span>
+      我的
+    </a>
+  </nav>
+</body>
+</html>

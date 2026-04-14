@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约风管理后台 - 内容管理系统</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1677FF;
+      --primary-hover: #4096FF;
+      --bg-page: #FFFFFF;
+      --bg-secondary: #F5F5F5;
+      --border: #D9D9D9;
+      --border-light: #F0F0F0;
+      --text-primary: #1F1F1F;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --success: #52C41A;
+      --warning: #FAAD14;
+      --error: #FF4D4F;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+    /* Header */
+    .header {
+      background: var(--bg-page);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: white;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background: var(--bg-page);
+      border-right: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav-section {
+      padding: 8px 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .nav-item:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    .nav-item.active {
+      background: #E6F4FF;
+      color: var(--primary);
+    }
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 24px;
+    }
+    /* Page Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .breadcrumb {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    /* Cards */
+    .card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    tr:hover td {
+      background: #FAFAFA;
+    }
+    /* Status */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status-published {
+      background: #F6FFED;
+      color: var(--success);
+    }
+    .status-draft {
+      background: #FFF7E6;
+      color: var(--warning);
+    }
+    .status-archived {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+    }
+    /* Input */
+    .input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+    }
+    /* Action buttons */
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+    .action-btn:hover { color: var(--primary); }
+    .action-btn.delete:hover { color: var(--error); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">📝 CMS Lite</div>
+    <div class="header-right">
+      <input type="text" class="input" placeholder="搜索..." style="width: 200px;">
+      <button class="btn btn-outline">🔔</button>
+      <button class="btn">+ 新建文章</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-section">内容管理</div>
+      <div class="nav-item active">📄 所有文章</div>
+      <div class="nav-item">📁 分类目录</div>
+      <div class="nav-item">🏷️ 标签管理</div>
+      <div class="nav-item">💬 评论审核</div>
+      <div class="nav-section">媒体</div>
+      <div class="nav-item">🖼️ 媒体库</div>
+      <div class="nav-section">设置</div>
+      <div class="nav-item">⚙️ 常规设置</div>
+      <div class="nav-item">👤 用户管理</div>
+    </aside>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">内容管理 / 所有文章</div>
+          <h1 class="page-title">文章列表</h1>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">共 128 篇文章</div>
+          <div>
+            <button class="btn btn-outline" style="margin-right: 8px;">批量操作</button>
+            <button class="btn btn-outline">筛选</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>作者</th>
+              <th>分类</th>
+              <th>状态</th>
+              <th>发布时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>如何使用Vue3构建现代化应用</td>
+              <td>张三</td>
+              <td>技术教程</td>
+              <td><span class="status status-published">已发布</span></td>
+              <td>2024-04-14 10:30</td>
+              <td>
+                <button class="action-btn">编辑</button>
+                <button class="action-btn delete">删除</button>
+              </td>
+            </tr>
+            <tr>
+              <td>2024年设计趋势分析报告</td>
+              <td>李四</td>
+              <td>设计观察</td>
+              <td><span class="status status-published">已发布</span></td>
+              <td>2024-04-13 15:20</td>
+              <td>
+                <button class="action-btn">编辑</button>
+                <button class="action-btn delete">删除</button>
+              </td>
+            </tr>
+            <tr>
+              <td>React性能优化最佳实践</td>
+              <td>王五</td>
+              <td>技术教程</td>
+              <td><span class="status status-draft">草稿</span></td>
+              <td>2024-04-12 09:15</td>
+              <td>
+                <button class="action-btn">编辑</button>
+                <button class="action-btn delete">删除</button>
+              </td>
+            </tr>
+            <tr>
+              <td>产品经理的日常工作流程</td>
+              <td>赵六</td>
+              <td>产品思维</td>
+              <td><span class="status status-archived">已归档</span></td>
+              <td>2024-04-10 14:00</td>
+              <td>
+                <button class="action-btn">编辑</button>
+                <button class="action-btn delete">删除</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

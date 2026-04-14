@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赛博朋克风 - 游戏平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #00FFFF;
+      --accent: #FF00FF;
+      --warning: #FFFF00;
+      --bg: #0A0A0A;
+      --bg-card: #1A1A1A;
+      --text: #00FFFF;
+      --border: #333333;
+    }
+    body {
+      font-family: 'Courier New', monospace;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Scanlines */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+    /* Header */
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      text-shadow: 0 0 10px var(--primary);
+      animation: glitch 2s infinite;
+    }
+    @keyframes glitch {
+      0%, 90%, 100% { text-shadow: 0 0 10px var(--primary); }
+      92% { text-shadow: -2px 0 var(--accent), 2px 0 var(--primary); }
+      94% { text-shadow: 2px 0 var(--accent), -2px 0 var(--primary); }
+    }
+    .header-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+    }
+    .stat {
+      color: var(--warning);
+    }
+    /* Featured */
+    .featured {
+      padding: 20px;
+    }
+    .featured-card {
+      background: linear-gradient(135deg, var(--bg-card), #2A2A2A);
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,255,255,0.1), transparent);
+      animation: scan 3s infinite;
+    }
+    @keyframes scan {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    .featured-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .featured-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .featured-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+    .featured-meta {
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+    }
+    /* Games Grid */
+    .section-title {
+      font-size: 14px;
+      padding: 16px 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 16px 20px;
+    }
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .game-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    }
+    .game-image {
+      height: 100px;
+      background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .game-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .game-meta {
+      font-size: 10px;
+      color: #666;
+    }
+    .game-price {
+      color: var(--warning);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 20px;
+      border-top: 1px solid var(--primary);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #666;
+      text-decoration: none;
+      font-size: 10px;
+    }
+    .nav-item.active { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+    .nav-icon { font-size: 22px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">▓▓ CYBER ▓▓</div>
+    <div class="header-stats">
+      <span class="stat">🎮 2.4M 在线</span>
+      <span class="stat">💎 12,580 积分</span>
+    </div>
+  </header>
+
+  <section class="featured">
+    <div class="featured-card">
+      <span class="featured-tag">🔥 热门</span>
+      <div class="featured-title">霓虹都市 2077</div>
+      <div class="featured-desc">在赛博朋克的未来世界中展开冒险</div>
+      <div class="featured-meta">
+        <span>⭐ 4.8</span>
+        <span>👥 1.2M 玩家</span>
+        <span style="color: var(--warning);">¥ 298</span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">▓▓ 热门游戏 ▓▓</h2>
+
+  <div class="games-grid">
+    <div class="game-card">
+      <div class="game-image">🤖</div>
+      <div class="game-name">机甲战士</div>
+      <div class="game-meta">动作 · 科幻</div>
+      <div class="game-price">¥ 128</div>
+    </div>
+    <div class="game-card">
+      <div class="game-image">🌆</div>
+      <div class="game-name">暗夜都市</div>
+      <div class="game-meta">RPG · 冒险</div>
+      <div class="game-price">¥ 198</div>
+    </div>
+    <div class="game-card">
+      <div class="game-image">⚡</div>
+      <div class="game-name">电网骇客</div>
+      <div class="game-meta">策略 · 解谜</div>
+      <div class="game-price">¥ 68</div>
+    </div>
+    <div class="game-card">
+      <div class="game-image">🚀</div>
+      <div class="game-name">星际争霸</div>
+      <div class="game-meta">科幻 · 射击</div>
+      <div class="game-price">¥ 158</div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      首页
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🎮</span>
+      游戏
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🏆</span>
+      排行
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">👤</span>
+      我的
+    </a>
+  </nav>
+</body>
+</html>
